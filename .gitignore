@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+appsettings.Development.json
+
+# Node
+node_modules/
+finflow-ui/build/
+finflow-ui/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
