@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Transaction, Summary, CreateTransactionForm } from './types';
+import { Transaction, Summary, CreateTransactionForm, MonthlySummary } from './types';
 
 const BASE = 'http://localhost:5070/api';
 
@@ -30,4 +30,10 @@ export const api = {
 
   getAiInsight: () =>
     axios.get<{ insight: string }>(`${BASE}/transactions/ai-insight`).then(r => r.data),
+
+  getMonthlySummaries: (year?: number) =>
+    axios.get<MonthlySummary[]>(`${BASE}/monthly-summaries`, { params: year ? { year } : {} }).then(r => r.data),
+
+  getYears: () =>
+    axios.get<number[]>(`${BASE}/monthly-summaries/years`).then(r => r.data),
 };

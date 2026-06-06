@@ -207,6 +207,24 @@ app.MapGet("/api/transactions/ai-insight", async (AppDbContext db, IHttpClientFa
 .WithName("GetAiInsight")
 .WithSummary("Get AI-powered spending insight from Claude");
 
+// ── GET monthly summaries (real expense data from UQ Cost Analysis) ───────────
+app.MapGet("/api/monthly-summaries", (int? year) =>
+{
+    var data = year.HasValue
+        ? FinFlow.API.Data.RealData.Summaries.Where(m => m.Year == year.Value)
+        : FinFlow.API.Data.RealData.Summaries;
+    return Results.Ok(data);
+})
+.WithName("GetMonthlySummaries")
+.WithSummary("Get real monthly expense summaries from expense tracker");
+
+// ── GET available years ───────────────────────────────────────────────────────
+app.MapGet("/api/monthly-summaries/years", () =>
+    Results.Ok(FinFlow.API.Data.RealData.Summaries.Select(m => m.Year).Distinct().OrderBy(y => y))
+)
+.WithName("GetYears")
+.WithSummary("Get available years in expense data");
+
 app.Run();
 
 static TransactionResponseDto ToDto(Transaction t) =>

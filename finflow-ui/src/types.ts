@@ -22,6 +22,21 @@ export interface Summary {
   byCategory: CategorySummary[];
 }
 
+export interface MonthlySummary {
+  year: number;
+  month: string;
+  monthNum: number;
+  food: number;
+  groceries: number;
+  misc: number;
+  rent: number;
+  transport: number;
+  airport: number;
+  totalSpent: number;
+  salary: number;
+  profit: number;
+}
+
 export interface CreateTransactionForm {
   description: string;
   amount: string;
